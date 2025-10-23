@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InspireRise Consulting</title>
+    <link rel="stylesheet" href="https: www.inspireriseconsulting.com">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #0a0a2a;
+            --secondary: #00f7ff;
+            --accent: #7b42f6;
+            --text: #ffffff;
+            --background: #000000;
+            --card-bg: rgba(10, 10, 42, 0.7);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 247, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+            background-color: rgba(0, 247, 255, 0.1);
+        }
+
+        .nav-links a.active {
+            color: var(--secondary);
+            background-color: rgba(0, 247, 255, 0.1);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%2300f7ff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(123, 66, 246, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(123, 66, 246, 0.6);
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+            padding: 3rem 0;
+            min-height: 70vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: var(--secondary);
+        }
+
+        /* About Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 247, 255, 0.2);
+        }
+
+        .member-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .member-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .member-role {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1rem;
+        }
+
+        /* Form Section */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(0, 247, 255, 0.2);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-option input, .checkbox-option input {
+            margin-right: 0.5rem;
+        }
+
+        /* Troubleshooting Section */
+        .question-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question-box {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .question-box:hover {
+            transform: translateX(5px);
+        }
+
+        .question-number {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--primary);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Escalation Section */
+        .escalation-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .escalation-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-top: 4px solid var(--accent);
+        }
+
+        .escalation-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .escalation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .escalation-table th, .escalation-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .escalation-table th {
+            background-color: rgba(0, 247, 255, 0.1);
+            color: var(--secondary);
+        }
+
+        .escalation-table tr:hover {
+            background-color: rgba(0, 247, 255, 0.05);
+        }
+
+        .flowchart {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .flow-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            bottom: -1.5rem;
+            left: 2rem;
+            width: 2px;
+            height: 1.5rem;
+            background-color: var(--secondary);
+        }
+
+        .flow-icon {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .flow-content {
+            flex: 1;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background-color: rgba(0, 247, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .map-container {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 500px; /* Medium size - not too small, not too large */
+            border-radius: 8px;
+            border: 2px solid var(--secondary);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .map-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Image Slider */
+        .slider-container {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 400px;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background-color: var(--secondary);
+            transform: scale(1.2);
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .slider-arrow:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .slider-arrow.prev {
+            left: 15px;
+        }
+
+        .slider-arrow.next {
+            right: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .escalation-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .map-frame {
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 2rem;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 1rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .map-frame {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 3rem 0;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.5rem;
+            }
+
+            .form-container, .question-container {
+                padding: 1.5rem;
+            }
+
+            .slide {
+                height: 250px;
+                font-size: 1.5rem;
+            }
+            
+            .map-frame {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    InspireRise Consulting
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active" data-page="index">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="form">Support Form</a></li>
+                    <li><a href="#" class="nav-link" data-page="troubleshooting">Troubleshooting</a></li>
+                    <li><a href="#" class="nav-link" data-page="escalation">Escalation</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Innovative Solutions for Tomorrow's Challenges</h1>
+                <p>We provide cutting-edge consulting services to help your business thrive in the digital age. Our team of experts is ready to assist with all your technology needs.</p>
+                <a href="#" class="btn" data-page="contact">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <section id="index" class="page active">
+            <div class="container">
+                <h2 class="page-title">About Us</h2>
+                <p>At InspireRise Consulting, we specialize in providing innovative technology solutions that drive business growth. Our team of experts combines deep industry knowledge with cutting-edge technical skills to deliver results that exceed expectations.</p>
+                
+                <!-- Image Slider -->
+                <div class="slider-container">
+                    <div class="slider">
+                        <img src="images/home-banner.png">
+                    </div>
+                    
+                
+                <h3 style="margin: 2rem 0 1rem; color: var(--secondary);">Our Team Structure</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-img">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3 class="member-name">Fernando Isaaca Sitole</h3>
+                        <p class="member-role">CEO & Founder</p>
+                        <p>Visionary leader with 15+ years in tech consulting.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-img">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="member-name">Khanyani Mnwana</h3>
+                        <p class="member-role">CTO</p>
+                        <p>Technology expert specializing in digital transformation.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-img">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="member-name">Lithemba Makhohliso</h3>
+                        <p class="member-role">Head of Strategy</p>
+                        <p>Business strategist with a focus on growth and innovation.</p>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Page -->
+        <section id="form" class="page">
+            <div class="container">
+                <h2 class="page-title">Support Request Form</h2>
+                <div class="form-container">
+                    <form id="supportForm">
+                        <div class="form-group">
+                            <label for="date">Date of Call</label>
+                            <input type="date" id="date" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time">Time of Call</label>
+                            <input type="time" id="time" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="agent">Agent Name</label>
+                            <input type="text" id="agent" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="caller">Caller Full Name</label>
+                            <input type="text" id="caller" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Caller Department</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="marketing" name="department" value="Marketing Dep" required>
+                                    <label for="marketing">Marketing Dep</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="sales" name="department" value="Sales Dep">
+                                    <label for="sales">Sales Dep</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="hr" name="department" value="HR Dep">
+                                    <label for="hr">HR Dep</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="incident">Incident Title/Category</label>
+                            <input type="text" id="incident" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Description of Issue</label>
+                            <textarea id="description" class="form-control" rows="5" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Urgency Level</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="very-urgent" name="urgency" value="Very Urgent" required>
+                                    <label for="very-urgent">Very Urgent</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="average-urgent" name="urgency" value="Average">
+                                    <label for="average-urgent">Average</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="not-urgent" name="urgency" value="Not Urgent">
+                                    <label for="not-urgent">Not Urgent</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Priority Level</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="high-priority" name="priority" value="High" required>
+                                    <label for="high-priority">High</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="average-priority" name="priority" value="Average">
+                                    <label for="average-priority">Average</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="low-priority" name="priority" value="Low">
+                                    <label for="low-priority">Low</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="status">Status of Request</label>
+                            <select id="status" class="form-control" required>
+                                <option value="">Select Status</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Cancelled">Cancelled</option>
+                                <option value="Escalated">Escalated</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" id="escalatedToGroup" style="display: none;">
+                            <label for="escalatedTo">Escalated To (if applicable)</label>
+                            <input type="text" id="escalatedTo" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cause">Cause of Incident</label>
+                            <textarea id="cause" class="form-control" rows="3"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Troubleshooting Page -->
+        <section id="troubleshooting" class="page">
+            <div class="container">
+                <h2 class="page-title">Troubleshooting Questions</h2>
+                <div class="question-container">
+                    <div class="question-box">
+                        <span class="question-number">1</span>
+                        <strong>Would you please start by explaining what happened?</strong>
+                    </div>
+                    <div class="question-box">
+                        <span class="question-number">2</span>
+                        <strong>At what time did this issue happen?</strong>
+                    </div>
+                    <div class="question-box">
+                        <span class="question-number">3</span>
+                        <strong>Were there any changes made in your computer system?</strong>
+                    </div>
+                    <div class="question-box">
+                        <span class="question-number">4</span>
+                        <strong>Is the computer system on or off?</strong>
+                    </div>
+                    <div class="question-box">
+                        <span class="question-number">5</span>
+                        <strong>Is there an error message displaying?</strong>
+                    </div>
+                    <div class="question-box">
+                        <span class="question-number">6</span>
+                        <strong>Are other computer systems experiencing the same issue?</strong>
+                    </div>
+                    <div class="question-box">
+                        <span class="question-number">7</span>
+                        <strong>Did you already attempt to resolve this issue, if so what steps did you take?</strong>
+                    </div>
+                    <div class="question-box">
+                        <span class="question-number">8</span>
+                        <strong>Is this the first time this has happened, or has it happened before?</strong>
+                    </div>
+                    <div class="question-box">
+                        <span class="question-number">9</span>
+                        <strong>Do you have a stable internet connection?</strong>
+                    </div>
+                    <div class="question-box">
+                        <span class="question-number">10</span>
+                        <strong>Please provide a screenshot of the issue (if applicable)</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Escalation Page -->
+        <section id="escalation" class="page">
+            <div class="container">
+                <h2 class="page-title">Escalation Policy</h2>
+                
+                <div class="escalation-content">
+                    <div>
+                         <div class="escalation-card">
+                            <h3>Escalation to Level 1 Support</h3>
+                            <ul>
+                                <li>Was the issue resolved, yes or no</li>
+                                <li>if the issue was resolved close the call</li>
+                                <li>if the issue was not resolved escalate the issue to level 2 support</li>
+                                
+                            </ul>
+                        </div>
+
+
+                        <div class="escalation-card">
+                            <h3>Escalation to Level 2 Support</h3>
+                            <ul>
+                                <li>First-line support does not have the necessary tools, access rights, or expertise to resolve the issue</li>
+                                <li>Initial troubleshooting is unsuccessful and requires advanced technical investigation</li>
+                                <li>The issue impacts several users, departments, or critical operations</li>
+                                <li>The request asks for escalation due to urgency or business impact</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="escalation-card">
+                            <h3>Escalation to Level 3 Support</h3>
+                            <ul>
+                                <li>Level 2 support identifies the problem as involving core systems, infrastructure, or highly specialized software</li>
+                                <li>Hardware replacement or manufacturing/vendor assistance is required</li>
+                                <li>There are major security breaches, data loss incidents, or widespread outages</li>
+                                <li>Breach of critical Service Level Agreements (SLA) timelines or performance</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="escalation-card">
+                            <h3>Escalation Process Table</h3>
+                            <table class="escalation-table">
+                                <thead>
+                                    <tr>
+                                        <th>Level</th>
+                                        <th>Team/Role</th>
+                                        <th>Contact</th>
+                                        <th>SLA Response Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1st</td>
+                                        <td>Helpdesk Support</td>
+                                        <td>IRChelpdesk@techsupport.com<br>ext. 101 - 021 555 1001</td>
+                                        <td>2 hour initial response</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2nd</td>
+                                        <td>IT Lab Technicians</td>
+                                        <td>IRCitlab@techsupport.com<br>ext. 202 - 021 555 2002</td>
+                                        <td>4 hours</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3rd</td>
+                                        <td>IT Administrator</td>
+                                        <td>IRCadminit@techsupport.com<br>ext. 303 - 021 555 3003</td>
+                                        <td>8 hours</td>
+                                    </tr>
+                                   
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flowchart">
+                    <h3 style="text-align: center; margin-bottom: 2rem; color: var(--secondary);">Escalation Flow Chart</h3>
+                    
+                    <div class="flow-step">
+                        <div class="flow-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="flow-content">
+                            <h4>Front Line Support</h4>
+                            <p>Was the issue resolved? If yes, close the call. If no, escalate to second level support.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="flow-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="flow-content">
+                            <h4>Second Level Support</h4>
+                            <p>Is the issue fixed? If yes, document and end the call. If no, escalate to third level support.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="flow-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="flow-content">
+                            <h4>Third Level Support</h4>
+                            <p>Is the issue resolved? If yes, close the call and document the process.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="flow-icon">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page">
+            <div class="container">
+                <h2 class="page-title">Contact Us</h2>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--secondary);">Get In Touch</h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Our Address</h3>
+                                <p>3 Rink Street<br>Gqeberha Central<br>Gqeberha, 6001<br>South Africa</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Phone Number</h3>
+                                <p>+27 87 109 1828</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Email Address</h3>
+                                <p>inspireriseconsulting@techsupport.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Business Hours</h3>
+                                <p>Monday - Friday: 6:00 AM - 7:00 PM<br>Saturday: 7:00 AM - 2:00 PM<br>Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="map-container">
+                        <h3 style="margin-bottom: 1rem; color: var(--secondary);">Our Location</h3>
+                        <div class="map-frame">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1654.5186454480936!2d25.610505!3d-33.965881!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e7ad25e283ac72d%3A0xba7bef46be2f54fb!2s3%20Rink%20St%2C%20Gqeberha%20Central%2C%20Gqeberha%2C%206001!5e0!3m2!1sen!2sza!4v1759743854794!5m2!1sen!2sza" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>InspireRise Consulting</h3>
+                    <p>Providing innovative technology solutions to help businesses thrive in the digital age.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="index">Home</a></li>
+                        <li><a href="#" data-page="form">Support Form</a></li>
+                        <li><a href="#" data-page="troubleshooting">Troubleshooting</a></li>
+                        <li><a href="#" data-page="escalation">Escalation</a></li>
+                        <li><a href="#" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Details</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 3 Rink St, Gqeberha Central, Gqeberha, 6001</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +27 87 109 1828</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i>inspireriseconsulting@techsupport.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2020 InspireRise Consulting. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-links');
+            
+            // Set active page
+            function setActivePage(pageId) {
+                // Update navigation
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+                
+                // Update pages
+                pages.forEach(page => {
+                    if (page.id === pageId) {
+                        page.classList.add('active');
+                    } else {
+                        page.classList.remove('active');
+                    }
+                });
+                
+                // Close mobile menu if open
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                }
+            }
+            
+            // Navigation click events
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    setActivePage(pageId);
+                    
+                    // Scroll to top of page
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Hamburger menu toggle
+            hamburger.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Form functionality
+            const supportForm = document.getElementById('supportForm');
+            const statusSelect = document.getElementById('status');
+            const escalatedToGroup = document.getElementById('escalatedToGroup');
+            
+            // Show/hide escalated to field based on status
+            statusSelect.addEventListener('change', function() {
+                if (this.value === 'Escalated') {
+                    escalatedToGroup.style.display = 'block';
+                } else {
+                    escalatedToGroup.style.display = 'none';
+                }
+            });
+            
+            // Form submission
+            supportForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Support request submitted successfully!');
+                supportForm.reset();
+                escalatedToGroup.style.display = 'none';
+            });
+            
+            // Image slider functionality
+            const slider = document.querySelector('.slider');
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            const prevBtn = document.querySelector('.slider-arrow.prev');
+            const nextBtn = document.querySelector('.slider-arrow.next');
+            let currentSlide = 0;
+            const slideCount = slides.length;
+            
+            // Update slider position
+            function updateSlider() {
+                slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Update dots
+                dots.forEach((dot, index) => {
+                    if (index === currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Next slide
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slideCount;
+                updateSlider();
+            }
+            
+            // Previous slide
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+                updateSlider();
+            }
+            
+            // Dot click
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    currentSlide = index;
+                    updateSlider();
+                });
+            });
+            
+            // Button events
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+            
+            // Auto slide every 5 seconds
+            setInterval(nextSlide, 5000);
+        });
+    </script>
+</body>
+</html>
